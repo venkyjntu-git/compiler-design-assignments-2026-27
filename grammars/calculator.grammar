@@ -1,0 +1,100 @@
+# Calculator grammar (LL(1)).  Precedence, lowest to highest:
+#     + -   (left associative)
+#     * /   (left associative)
+#     unary -
+#     ^     (right associative)
+#     ( )   and numbers
+# Left recursion is not allowed in LL(1), so  expr -> expr '+' term  is written
+# as  expr -> term expr_tail  and the tail is folded left-to-right in the action.
+
+%name calculator
+%token NUMBER /[0-9]+(\.[0-9]+)?/
+%skip  /[ \t\r\n]+/
+%start expr
+
+%code
+class EvaluationError(Exception):
+    pass
+
+
+def num(text):
+    """Integer or decimal literal -> Number node."""
+    return Node('Number', value=float(text) if '.' in text else int(text))
+
+
+def fold_left(left, rest):
+    """rest = [(op, node), ...]; builds ((left op1 n1) op2 n2) ... => left associativity."""
+    for op, right in rest:
+        left = Node('BinOp', [left, right], value=op)
+    return left
+
+
+def make_pow(base, exponent):
+    """base ^ exponent (exponent already holds the rest of the chain => right associativity)."""
+    if exponent is None:
+        return base
+    return Node('BinOp', [base, exponent], value='^')
+
+
+def evaluate_node(node):
+    """Walk the AST and compute its numeric value."""
+    if node.kind == 'Number':
+        return node.value
+    if node.kind == 'UnaryOp':
+        return -evaluate_node(node.children[0])
+    left, right = evaluate_node(node.children[0]), evaluate_node(node.children[1])
+    op = node.value
+    try:
+        if op == '+':
+            return left + right
+        if op == '-':
+            return left - right
+        if op == '*':
+            return left * right
+        if op == '/':
+            return left / right
+        result = left ** right
+    except ZeroDivisionError:
+        raise EvaluationError('division by zero')
+    except OverflowError:
+        raise EvaluationError('number too large')
+    if isinstance(result, complex):
+        raise EvaluationError('result is not a real number')
+    return result
+
+
+def post_process(tree):
+    """Hook called by the generated main(): print the value of the expression."""
+    value = evaluate_node(tree)
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return 'Result: %s' % value
+%endcode
+
+expr      : term expr_tail            { fold_left($1, $2) } ;
+
+expr_tail : '+' term expr_tail        { [('+', $2)] + $3 }
+          | '-' term expr_tail        { [('-', $2)] + $3 }
+          | epsilon                   { [] }
+          ;
+
+term      : factor term_tail          { fold_left($1, $2) } ;
+
+term_tail : '*' factor term_tail      { [('*', $2)] + $3 }
+          | '/' factor term_tail      { [('/', $2)] + $3 }
+          | epsilon                   { [] }
+          ;
+
+factor    : '-' factor                { Node('UnaryOp', [$2], value='-') }
+          | power                     { $1 }
+          ;
+
+power     : primary power_tail        { make_pow($1, $2) } ;
+
+power_tail: '^' factor                { $2 }
+          | epsilon                   { None }
+          ;
+
+primary   : NUMBER                    { num($1) }
+          | '(' expr ')'              { $2 }
+          ;

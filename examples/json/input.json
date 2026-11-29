@@ -1,0 +1,9 @@
+{
+  "name": "Mini Parser",
+  "version": 1.5,
+  "tags": ["compiler", "ll1", "ast"],
+  "active": true,
+  "parent": null,
+  "nested": {"list": [1, [2, 3], {"deep": false}], "empty": {}, "none": []},
+  "text": "line\nbreak \u00e9 \"quoted\""
+}
