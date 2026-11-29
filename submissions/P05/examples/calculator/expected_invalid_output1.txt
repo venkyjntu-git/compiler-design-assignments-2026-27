@@ -1,0 +1,4 @@
+Input: 2 + * 3
+Syntax error at line 1, column 5: unexpected '*', expected one of: '(', '-', NUMBER
+    2 + * 3
+        ^

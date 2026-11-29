@@ -1,0 +1,44 @@
+Input: {"a": }
+Syntax error at line 1, column 7: unexpected '}', expected one of: '[', 'false', 'null', 'true', '{', NUMBER, STRING
+    {"a": }
+          ^
+
+Input: [1, 2,]
+Syntax error at line 1, column 7: unexpected ']', expected one of: '[', 'false', 'null', 'true', '{', NUMBER, STRING
+    [1, 2,]
+          ^
+
+Input: {"a" 1}
+Syntax error at line 1, column 6: unexpected NUMBER '1', expected ':'
+    {"a" 1}
+         ^
+
+Input: [1 2]
+Syntax error at line 1, column 4: unexpected NUMBER '2', expected one of: ',', ']'
+    [1 2]
+       ^
+
+Input: {"a": 1
+Syntax error at line 1, column 8: unexpected end of input, expected one of: ',', '}'
+    {"a": 1
+           ^
+
+Input: {'a': 1}
+Lexical error at line 1, column 2: unexpected character "'"
+    {'a': 1}
+     ^
+
+Input: [tru]
+Lexical error at line 1, column 2: unexpected character 't'
+    [tru]
+     ^
+
+Input: [01]
+Syntax error at line 1, column 3: unexpected NUMBER '1', expected one of: ',', ']'
+    [01]
+      ^
+
+Input: "unterminated
+Lexical error at line 1, column 1: unexpected character '"'
+    "unterminated
+    ^

@@ -1,0 +1,44 @@
+AST:
+Object
+├── Member
+│   ├── String 'name'
+│   └── String 'Mini Parser'
+├── Member
+│   ├── String 'version'
+│   └── Number 1.5
+├── Member
+│   ├── String 'tags'
+│   └── Array
+│       ├── String 'compiler'
+│       ├── String 'll1'
+│       └── String 'ast'
+├── Member
+│   ├── String 'active'
+│   └── Boolean True
+├── Member
+│   ├── String 'parent'
+│   └── Null
+├── Member
+│   ├── String 'nested'
+│   └── Object
+│       ├── Member
+│       │   ├── String 'list'
+│       │   └── Array
+│       │       ├── Number 1
+│       │       ├── Array
+│       │       │   ├── Number 2
+│       │       │   └── Number 3
+│       │       └── Object
+│       │           └── Member
+│       │               ├── String 'deep'
+│       │               └── Boolean False
+│       ├── Member
+│       │   ├── String 'empty'
+│       │   └── Object
+│       └── Member
+│           ├── String 'none'
+│           └── Array
+└── Member
+    ├── String 'text'
+    └── String 'line\nbreak é "quoted"'
+Python value: {'name': 'Mini Parser', 'version': 1.5, 'tags': ['compiler', 'll1', 'ast'], 'active': True, 'parent': None, 'nested': {'list': [1, [2, 3], {'deep': False}], 'empty': {}, 'none': []}, 'text': 'line\nbreak é "quoted"'}

@@ -1,0 +1,10 @@
+# Tiny grammar used in docs/concepts.md (worked example). No semantic actions,
+# so the generator builds the default AST (one Node per rule).
+%name worked_example
+%token NUM /[0-9]+/
+%skip  /[ ]+/
+
+expr : NUM tail ;
+tail : '+' NUM tail
+     | epsilon
+     ;
