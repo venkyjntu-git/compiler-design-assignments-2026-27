@@ -1,0 +1,10 @@
+Input: 4-2+2^4
+AST:
+BinOp '+'
+├── BinOp '-'
+│   ├── Number 4
+│   └── Number 2
+└── BinOp '^'
+    ├── Number 2
+    └── Number 4
+Result: 18

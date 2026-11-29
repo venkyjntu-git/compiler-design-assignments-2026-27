@@ -1,0 +1,8 @@
+Input: 2 + 3 * 4
+AST:
+BinOp '+'
+├── Number 2
+└── BinOp '*'
+    ├── Number 3
+    └── Number 4
+Result: 14
